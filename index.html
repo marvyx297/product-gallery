@@ -1,0 +1,304 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Luxe Product Gallery</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --bg: #f5f5f7;
+  --card: #ffffff;
+  --text: #171717;
+  --muted: #777;
+  --accent: #7657e8;
+}
+
+body.dark {
+  --bg: #121212;
+  --card: #1e1e1e;
+  --text: #ffffff;
+  --muted: #aaa;
+  --accent: #a18aff;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  padding: 50px 7%;
+  transition: background .3s, color .3s;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 50px;
+}
+
+.logo {
+  font-size: 24px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+#themeToggle {
+  padding: 12px 20px;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  background: var(--accent);
+  color: white;
+  font-size: 14px;
+}
+
+.intro {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.intro h1 {
+  font-size: clamp(30px, 5vw, 46px);
+  margin-bottom: 12px;
+}
+
+.intro p {
+  color: var(--muted);
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+  max-width: 1100px;
+  margin: auto;
+}
+
+.product-card {
+  background: var(--card);
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 8px 25px rgba(0,0,0,.06);
+  opacity: 0;
+  transform: translateY(35px);
+  animation: fadeIn .8s ease forwards;
+  transition: transform .35s, box-shadow .35s;
+}
+
+.product-card:nth-child(2) {
+  animation-delay: .2s;
+}
+
+.product-card:nth-child(3) {
+  animation-delay: .4s;
+}
+
+@keyframes fadeIn {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.product-card:hover {
+  transform: translateY(-12px);
+  box-shadow: 0 18px 35px rgba(0,0,0,.15);
+}
+
+.product-image {
+  height: 250px;
+  overflow: hidden;
+  background: #eee;
+}
+
+.product-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .5s;
+}
+
+.product-card:hover .product-image img {
+  transform: scale(1.1);
+}
+
+.product-info {
+  padding: 22px;
+}
+
+.product-info h2 {
+  font-size: 20px;
+  margin-bottom: 8px;
+}
+
+.description {
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.5;
+  margin-bottom: 18px;
+}
+
+.price {
+  font-size: 22px;
+  font-weight: bold;
+  color: var(--accent);
+  margin-bottom: 18px;
+}
+
+.buy-btn {
+  width: 100%;
+  padding: 13px;
+  border: none;
+  border-radius: 8px;
+  background: var(--accent);
+  color: white;
+  font-size: 15px;
+  cursor: pointer;
+  transition: opacity .3s, transform .3s;
+}
+
+.buy-btn:hover {
+  opacity: .85;
+  transform: scale(1.03);
+}
+
+footer {
+  text-align: center;
+  margin-top: 55px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+@media (max-width: 850px) {
+  .gallery {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 550px) {
+  body {
+    padding: 30px 5%;
+  }
+
+  .gallery {
+    grid-template-columns: 1fr;
+  }
+
+  header {
+    margin-bottom: 35px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">LUXE STORE.</div>
+  <button id="themeToggle">🌙 Dark Mode</button>
+</header>
+
+<section class="intro">
+  <h1>Discover Our Collection</h1>
+  <p>Premium essentials designed for your lifestyle.</p>
+</section>
+
+<main class="gallery">
+
+  <!-- Product 1 -->
+  <article class="product-card">
+    <div class="product-image">
+      <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=700"
+           alt="Premium headphones">
+    </div>
+    <div class="product-info">
+      <h2>Wireless Headphones</h2>
+      <p class="description">
+        Experience immersive sound and premium comfort.
+      </p>
+      <div class="price">$129.00</div>
+      <button class="buy-btn">Shop Now</button>
+    </div>
+  </article>
+
+  <!-- Product 2 -->
+  <article class="product-card">
+    <div class="product-image">
+      <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=700"
+           alt="Luxury wristwatch">
+    </div>
+    <div class="product-info">
+      <h2>Classic Watch</h2>
+      <p class="description">
+        Timeless design meets everyday sophistication.
+      </p>
+      <div class="price">$189.00</div>
+      <button class="buy-btn">Shop Now</button>
+    </div>
+  </article>
+
+  <!-- Product 3 -->
+  <article class="product-card">
+    <div class="product-image">
+      <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=700"
+           alt="Stylish sneakers">
+    </div>
+    <div class="product-info">
+      <h2>Urban Sneakers</h2>
+      <p class="description">
+        Modern streetwear style with all-day comfort.
+      </p>
+      <div class="price">$95.00</div>
+      <button class="buy-btn">Shop Now</button>
+    </div>
+  </article>
+
+</main>
+
+<footer>
+  © 2026 Luxe Store. All rights reserved.
+</footer>
+
+<script>
+const themeToggle = document.getElementById("themeToggle");
+
+// Light / Dark theme toggle
+themeToggle.addEventListener("click", () => {
+  document.body.classList.toggle("dark");
+
+  const isDark = document.body.classList.contains("dark");
+
+  themeToggle.textContent = isDark
+    ? "☀️ Light Mode"
+    : "🌙 Dark Mode";
+});
+
+// Product button interaction
+document.querySelectorAll(".buy-btn").forEach(button => {
+  button.addEventListener("click", () => {
+    const product = button.closest(".product-card")
+      .querySelector("h2").textContent;
+
+    alert(`You selected: ${product}`);
+  });
+});
+</script>
+
+</body>
+</html>
